@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "buildTime": "2025-10-15T17:26:53.306Z",
+  "nodeVersion": "v24.10.0",
+  "platform": "darwin",
+  "files": [
+    "631.js",
+    "background.js",
+    "contentScript.js",
+    "contentStyles.css",
+    "icons/icon128.svg",
+    "icons/icon16.svg",
+    "icons/icon48.svg",
+    "manifest.json",
+    "options.html",
+    "options.js",
+    "popup.html",
+    "popup.js",
+    "vendors.js",
+    "vendors.js.LICENSE.txt"
+  ],
+  "size": 288828
+}
