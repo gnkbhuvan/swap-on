@@ -347,6 +347,11 @@ class VirtualTryOnBackground {
    * Set up alarms for periodic tasks
    */
   setupAlarms() {
+    if (!chrome.alarms) {
+      console.warn('Virtual Try-On Background: chrome.alarms API not available');
+      return;
+    }
+    
     // Clean up old cache entries daily
     chrome.alarms.create('cacheCleanup', {
       delayInMinutes: 60 * 24, // 24 hours

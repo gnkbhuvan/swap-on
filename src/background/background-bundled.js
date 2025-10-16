@@ -344,9 +344,9 @@ class GeminiAPI {
   async initialize() {
     try {
       // Get API key from environment variable (injected at build time)
-      this.apiKey = '__GEMINI_API_KEY__';
+      this.apiKey = process.env.GEMINI_API_KEY;
       
-      if (!this.apiKey || this.apiKey === '__GEMINI_API_KEY__') {
+      if (!this.apiKey) {
         throw new Error('Gemini API key not configured. Please set GEMINI_API_KEY environment variable and rebuild.');
       }
       
@@ -1580,6 +1580,11 @@ class VirtualTryOnBackground {
   }
 
   setupAlarms() {
+    if (!chrome.alarms) {
+      console.warn('Virtual Try-On Background: chrome.alarms API not available');
+      return;
+    }
+    
     chrome.alarms.create('cacheCleanup', {
       delayInMinutes: 60 * 24,
       periodInMinutes: 60 * 24
